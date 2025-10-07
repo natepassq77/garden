@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Her Secret Garden</title>
+  <style>
+    :root{
+      --pink: #f8b6c1;
+      --red: #c7485c;
+      --dark-green: #0f2a1f; /* slightly darker for depth */
+      --off-white: #f9f7f1;
+      --glass: rgba(255,255,255,0.7);
+      --muted: rgba(0,0,0,0.6);
+      --shadow: rgba(14,20,15,0.35);
+      --card-radius: 16px;
+    }
+
+    html,body{height:100%;margin:0;font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: linear-gradient(180deg,var(--off-white), #efeae6);color:var(--dark-green)}
+
+    /* page layout */
+    .wrap{min-height:100%;display:flex;flex-direction:column}
+    header{padding:28px 36px;display:flex;align-items:center;justify-content:space-between}
+    h1{margin:0;font-size:20px;letter-spacing:0.2px}
+    p.lead{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    main{flex:1;display:flex;gap:28px;padding:24px;align-items:flex-start}
+
+    /* left: garden canvas */
+    .garden-card{flex:1;background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.2));border-radius:20px;padding:18px;box-shadow:0 8px 24px var(--shadow);position:relative;overflow:hidden}
+    #garden{width:100%;height:70vh;background:linear-gradient(180deg,#eaf7ef, #e8efe8);border-radius:12px;display:block}
+
+    /* controls */
+    .controls{display:flex;gap:10px;align-items:center;margin-top:12px}
+    .btn{background:var(--dark-green);color:var(--off-white);border:none;padding:10px 14px;border-radius:12px;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,0.12);font-weight:600}
+    .btn.ghost{background:transparent;color:var(--dark-green);border:1px solid rgba(0,0,0,0.06)}
+
+    /* right panel */
+    .side{width:340px}
+    .card{background:var(--off-white);padding:16px;border-radius:var(--card-radius);box-shadow:0 8px 18px rgba(0,0,0,0.06);}
+    .stat{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    label{font-size:13px;color:var(--muted)}
+
+    input[type=text]{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);margin-top:8px}
+
+    /* modal for notes */
+    .note-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%) scale(0.98);background:var(--off-white);padding:20px;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,0.3);z-index:50;min-width:320px;max-width:88vw;display:none}
+    .note-modal.show{display:block}
+    .note-modal h3{margin:0 0 8px}
+    .note-modal p{margin:0;color:var(--muted)}
+    .close{position:absolute;right:12px;top:12px;background:transparent;border:0;font-size:18px;cursor:pointer}
+
+    /* simple tooltip for flower name */
+    .tooltip{position:absolute;background:var(--glass);padding:6px 10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);transform:translateY(-8px);pointer-events:none;font-size:13px}
+
+    /* rain animation */
+    .rain{position:absolute;inset:0;pointer-events:none}
+    .drop{position:absolute;width:2px;height:12px;background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.4));opacity:0.9;border-radius:1px;animation:fall 700ms linear infinite}
+    @keyframes fall{0%{transform:translateY(-10vh);opacity:1}100%{transform:translateY(110vh);opacity:0}}
+
+    /* floating butterflies */
+    .butterfly{position:absolute;width:36px;height:36px;pointer-events:none;opacity:0.9}
+
+    /* responsive */
+    @media (max-width:900px){main{flex-direction:column}.side{width:100%}}
+
+    /* lily glow + bloom animation */
+    .lily{cursor:pointer;transform-origin:center;transition:transform .18s ease, filter .18s}
+    .lily:hover{transform:translateY(-6px) scale(1.02);filter:drop-shadow(0 8px 16px rgba(199,72,92,0.18))}
+
+    /* personalize hint */
+    .muted{color:var(--muted);font-size:13px}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Her Secret Garden</h1>
+      <p class="lead">a small virtual garden that grows with little acts — made for her.</p>
+    </div>
+    <div class="header-right muted">Made with love · Edit messages on the right</div>
+  </header>
+
+  <main>
+    <section class="garden-card">
+      <svg id="garden" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#fff8f9" />
+            <stop offset="1" stop-color="#e6f3ea" />
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="1200" height="700" fill="url(#sky)"/>
+
+        <!-- ground -->
+        <rect x="0" y="520" width="1200" height="180" fill="#e8efe8"/>
+
+        <!-- sample lily positions container -->
+        <g id="lilies"></g>
+
+        <!-- some decorative vines -->
+        <path d="M20 180 C 200 40, 420 300, 600 120 S 1000 40, 1180 180" stroke="var(--dark-green)" stroke-width="4" fill="transparent" opacity="0.06"/>
+      </svg>
+
+      <div class="controls">
+        <button class="btn" id="waterBtn">Water the garden</button>
+        <button class="btn ghost" id="plantBtn">Plant a lily</button>
+        <button class="btn ghost" id="resetBtn">Reset garden</button>
+        <div style="margin-left:auto" class="muted">Visits: <span id="visits">0</span></div>
+      </div>
+
+      <div class="rain" id="rainLayer" aria-hidden="true"></div>
+    </section>
+
+    <aside class="side">
+      <div class="card">
+        <div class="stat"><div><label>Your touch</label><div class="muted">How many times you watered</div></div><div id="waterCount">0</div></div>
+        <div class="stat"><div><label>Flowers</label><div class="muted">Lilies planted</div></div><div id="flowersCount">0</div></div>
+        <hr/>
+        <div><label>Quick edit: memory for first lily</label>
+        <input type="text" id="memoryInput" placeholder="Add a sweet memory (click a lily to attach)"/></div>
+        <div style="margin-top:12px"><label>Plant name</label>
+        <input type="text" id="plantName" placeholder="Her name or a nickname"/></div>
+        <div style="margin-top:12px;display:flex;gap:8px"><button class="btn" id="addLily">Add lily</button><button class="btn ghost" id="addRandom">Add random lily</button></div>
+        <p class="muted" style="margin-top:12px">Tip: click a lily in the garden to open its note. Water to reveal a secret message.</p>
+      </div>
+
+      <div style="height:16px"></div>
+
+      <div class="card">
+        <label>Personalize colors</label>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <input id="colorPink" type="color" value="#f8b6c1" title="pink" />
+          <input id="colorRed" type="color" value="#c7485c" title="red" />
+          <input id="colorGreen" type="color" value="#1e2d23" title="dark green" />
+          <input id="colorOff" type="color" value="#f9f7f1" title="off white" />
+        </div>
+        <div style="margin-top:12px"><button class="btn" id="applyColors">Apply</button></div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- note modal -->
+  <div id="noteModal" class="note-modal" role="dialog" aria-modal="true">
+    <button class="close" id="closeModal">✕</button>
+    <h3 id="noteTitle">A lily</h3>
+    <p id="noteContent">You are the secret that blooms every morning.</p>
+    <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" id="editNote">Edit</button>
+      <button class="btn ghost" id="deleteNote">Delete</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ----------------
+// Utility & state
+// ----------------
+const LS_KEY = 'secretGarden_v1';
+let state = { visits:0, water:0, lilies: [] };
+const garden = document.getElementById('garden');
+const liliesGroup = document.getElementById('lilies');
+const visitsEl = document.getElementById('visits');
+const waterCountEl = document.getElementById('waterCount');
+const flowersCountEl = document.getElementById('flowersCount');
+const noteModal = document.getElementById('noteModal');
+const noteTitle = document.getElementById('noteTitle');
+const noteContent = document.getElementById('noteContent');
+let activeLilyIndex = null;
+
+// load
+function load(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw) state = JSON.parse(raw);
+  }catch(e){console.warn('ls',e)}
+  state.visits = (state.visits||0) + 1;
+  save();
+}
+function save(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); renderStats(); }
+function renderStats(){ visitsEl.textContent = state.visits; waterCountEl.textContent = state.water || 0; flowersCountEl.textContent = (state.lilies||[]).length; }
+
+// ----------------
+// Lily drawing
+// ----------------
+function createLilySVG(x,y,scale=1,fill1='#f8b6c1',fill2='#c7485c',name='',note='A special memory'){
+  // group wrapper
+  const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('transform',`translate(${x} ${y}) scale(${scale})`);
+  g.classList.add('lily');
+
+  // stem
+  const stem = document.createElementNS('http://www.w3.org/2000/svg','path');
+  stem.setAttribute('d','M0 20 C 2 6, 6 -10, 0 -30');
+  stem.setAttribute('stroke', 'var(--dark-green)');
+  stem.setAttribute('stroke-width', 2.8);
+  stem.setAttribute('fill','none');
+  g.appendChild(stem);
+
+  // petal function
+  function petal(rx,ry,rot,fill){
+    const p = document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+    p.setAttribute('cx',0); p.setAttribute('cy',-40);
+    p.setAttribute('rx',rx); p.setAttribute('ry',ry);
+    p.setAttribute('transform',`rotate(${rot}) translate(0,${-8})`);
+    p.setAttribute('fill',fill);
+    p.setAttribute('stroke','#ffffff'); p.setAttribute('stroke-opacity','0.15');
+    p.setAttribute('stroke-width','0.6');
+    return p;
+  }
+
+  // 6 petals, layered
+  g.appendChild(petal(18,34,-8,fill1));
+  g.appendChild(petal(18,34,22,fill1));
+  g.appendChild(petal(16,30,48,fill2));
+  g.appendChild(petal(16,30,-48,fill2));
+  g.appendChild(petal(14,26,12,fill1));
+  g.appendChild(petal(14,26,-12,fill1));
+
+  // center (stamen)
+  const center = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  center.setAttribute('cx',0); center.setAttribute('cy',-40); center.setAttribute('r',6);
+  center.setAttribute('fill','#ffd9b8'); center.setAttribute('opacity','0.95');
+  g.appendChild(center);
+
+  // metadata
+  g.dataset.note = note || '';
+  g.dataset.name = name || '';
+
+  // interaction
+  g.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    const idx = Array.from(liliesGroup.children).indexOf(g);
+    activeLilyIndex = idx;
+    openNoteFor(idx);
+  });
+  g.addEventListener('mouseenter', (e)=>{
+    // tooltip
+  });
+
+  return g;
+}
+
+function renderLilies(){ liliesGroup.innerHTML='';
+  (state.lilies||[]).forEach((l)=>{
+    const node = createLilySVG(l.x,l.y,l.scale,l.color1,l.color2,l.name,l.note);
+    liliesGroup.appendChild(node);
+  });
+}
+
+// add lily
+function addLily(opts){
+  const base = {x: Math.random()*900 + 120, y: Math.random()*130 + 260, scale: 1 + Math.random()*0.36, color1: getComputedStyle(document.documentElement).getPropertyValue('--pink').trim() || '#f8b6c1', color2: getComputedStyle(document.documentElement).getPropertyValue('--red').trim() || '#c7485c', name: opts?.name || '', note: opts?.note || 'A quiet memory'};
+  state.lilies.push(base); save(); renderLilies(); }
+
+// remove lily
+function removeLily(index){ if(index == null) return; state.lilies.splice(index,1); activeLilyIndex = null; save(); renderLilies(); }
+
+// open note
+function openNoteFor(index){ const lily = state.lilies[index]; if(!lily) return; noteTitle.textContent = lily.name || 'A lily'; noteContent.textContent = lily.note || 'A quiet memory'; noteModal.classList.add('show'); }
+
+function closeModal(){ noteModal.classList.remove('show'); activeLilyIndex = null; }
+
+// edit note
+function editActiveNote(newText){ if(activeLilyIndex == null) return; state.lilies[activeLilyIndex].note = newText; save(); openNoteFor(activeLilyIndex); }
+
+// ----------------
+// rain & sound
+// ----------------
+function doRain(){ const rainLayer = document.getElementById('rainLayer'); rainLayer.innerHTML = '';
+  // create drops
+  for(let i=0;i<40;i++){ const d = document.createElement('div'); d.className='drop'; d.style.left = Math.random()*100 + '%'; d.style.animationDelay = (Math.random()*400) + 'ms'; d.style.height = (8 + Math.random()*14) + 'px'; rainLayer.appendChild(d); }
+  // short-lived
+  setTimeout(()=>{ rainLayer.innerHTML=''; }, 900);
+  // sound
+  playChime();
+}
+
+function playChime(){ try{
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const o = ctx.createOscillator();
+  const g = ctx.createGain();
+  o.type='sine'; o.frequency.value=520;
+  g.gain.value = 0.0001; // start very low then ramp
+  o.connect(g); g.connect(ctx.destination);
+  o.start();
+  g.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.02);
+  o.frequency.exponentialRampToValueAtTime(760, ctx.currentTime + 0.35);
+  g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+  setTimeout(()=>{ o.stop(); ctx.close(); }, 1100);
+ }catch(e){console.warn('audio',e)} }
+
+// water action
+function waterGarden(){ state.water = (state.water||0) + 1; save(); doRain(); // reveal a secret message after a number of waters
+  maybeRevealSecret(); }
+
+function maybeRevealSecret(){ if(state.water >= 3 && !state.revealed){ // reveal
+    state.revealed = true; save(); // attach secret note to first lily or create
+    if(state.lilies.length){ state.lilies[0].note = (state.lilies[0].note || '') + '\n\nSecret: This garden remembers you.'; }
+    else{ addLily({name:'For you', note:'Secret: This garden remembers you.'}); }
+    renderLilies(); alert('A secret message has been revealed in the first lily.'); }
+}
+
+// ----------------
+// events, UI bindings
+// ----------------
+document.getElementById('waterBtn').addEventListener('click', ()=>{ waterGarden(); });
+
+document.getElementById('plantBtn').addEventListener('click', ()=>{ const nm = document.getElementById('plantName').value.trim(); const mem = document.getElementById('memoryInput').value.trim(); addLily({name:nm,note:mem}); });
+
+document.getElementById('addLily').addEventListener('click', ()=>{ const nm = document.getElementById('plantName').value.trim(); const mem = document.getElementById('memoryInput').value.trim(); addLily({name:nm,note:mem}); });
+
+document.getElementById('addRandom').addEventListener('click', ()=>{ addLily({name:'Lily', note:'A small memory'}); });
+
+document.getElementById('resetBtn').addEventListener('click', ()=>{ if(confirm('Reset garden? This clears saved lilies and watering.')){ state = {visits:0, water:0, lilies:[]}; save(); renderLilies(); } });
+
+// color personalization
+document.getElementById('applyColors').addEventListener('click', ()=>{
+  const p = document.getElementById('colorPink').value;
+  const r = document.getElementById('colorRed').value;
+  const g = document.getElementById('colorGreen').value;
+  const o = document.getElementById('colorOff').value;
+  document.documentElement.style.setProperty('--pink', p);
+  document.documentElement.style.setProperty('--red', r);
+  document.documentElement.style.setProperty('--dark-green', g);
+  document.documentElement.style.setProperty('--off-white', o);
+  renderLilies();
+});
+
+// modal controls
+document.getElementById('closeModal').addEventListener('click', closeModal);
+// edit note
+const editBtn = document.getElementById('editNote');
+editBtn.addEventListener('click', ()=>{
+  const newText = prompt('Edit memory for this lily:', noteContent.textContent || '');
+  if(newText == null) return; // cancelled
+  if(activeLilyIndex!=null){ state.lilies[activeLilyIndex].note = newText; save(); openNoteFor(activeLilyIndex); }
+});
+// delete note -> actually remove lily
+document.getElementById('deleteNote').addEventListener('click', ()=>{
+  if(activeLilyIndex==null) return; if(confirm('Delete this lily?')){ removeLily(activeLilyIndex); closeModal(); }
+});
+
+// clicking outside modal closes
+document.body.addEventListener('click', (e)=>{ if(e.target === document.body) closeModal(); });
+
+// keyboard
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(); });
+
+// init sample lilies if none
+function seedIfEmpty(){ if(!state.lilies || !state.lilies.length){ const samples = [ {name:'Lily of June', note:'The first time we walked under the rain.'}, {name:'Midnight Lily', note:'You laughed at my stupid joke.'}, {name:'A side road', note:'Hot chocolate and cold hands.'} ]; state.lilies = samples; save(); } }
+
+// render on startup
+load(); seedIfEmpty(); renderLilies();
+
+// expose for debugging
+window._garden = {state, addLily, save};
+
+</script>
+</body>
+</html>
