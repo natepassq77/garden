@@ -1,232 +1,559 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Chloé’s Secret Garden</title>
-  <style>
-    :root{
-      --pink: #f6c3cc;
-      --rose: #c84a5f;
-      --dark-green: #041f18;
-      --off-white: #fbf7f5;
-      --glass: rgba(255,255,255,0.65);
-      --accent: rgba(255,230,238,0.9);
-      --shadow: 0 24px 60px rgba(2,6,4,0.28);
-      --maxw:1200px;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chloé's Secret Garden 🌷</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    /* base */
-    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial; -webkit-font-smoothing:antialiased;background: radial-gradient(900px 400px at 8% 6%, rgba(200,140,150,0.03), transparent), linear-gradient(180deg,#071913 0%, #082617 18%, #0d2c20 36%, #112f25 60%, #081b14 100%); color:var(--off-white)}
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(180deg, 
+                hsl(140, 35%, 12%) 0%, 
+                hsl(140, 35%, 18%) 30%, 
+                hsl(140, 35%, 15%) 70%, 
+                hsl(140, 35%, 10%) 100%);
+            position: relative;
+        }
 
-    .wrap{max-width:var(--maxw);margin:18px auto;padding:18px;display:grid;grid-template-columns:1fr 320px;gap:18px}
-    header{display:flex;flex-direction:column;gap:6px}
-    h1{margin:0;font-size:24px;color:var(--accent)}
-    .subtitle{margin:0;color:rgba(255,255,255,0.75);font-size:13px}
+        /* Glowing radial lights */
+        .glow-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
 
-    /* panel */
-    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border-radius:16px;padding:10px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-    #canvasWrap{height:74vh;border-radius:12px;overflow:hidden;position:relative;background:linear-gradient(180deg,#071b15 0%, #0a2219 55%, #07120d 100%)}
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+        }
 
-    /* controls */
-    .controls{display:flex;gap:10px;align-items:center;margin-top:12px}
-    .btn{background:linear-gradient(180deg,var(--dark-green),#0b3a2f);color:var(--off-white);border:0;padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700}
-    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--off-white)}
+        .glow-1 {
+            width: 400px;
+            height: 400px;
+            background: hsl(340, 70%, 50%);
+            top: -100px;
+            right: -100px;
+        }
 
-    /* right column */
-    .side{display:flex;flex-direction:column;gap:12px}
-    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.18)}
-    label{font-size:13px;color:rgba(255,255,255,0.7)}
-    .small{font-size:13px;color:rgba(255,255,255,0.65)}
+        .glow-2 {
+            width: 500px;
+            height: 500px;
+            background: hsl(140, 50%, 40%);
+            bottom: -150px;
+            left: -150px;
+        }
 
-    /* sparkles */
-    .sparkle{position:absolute;pointer-events:none;border-radius:50%;mix-blend-mode:screen;filter:blur(0.6px)}
+        .glow-3 {
+            width: 300px;
+            height: 300px;
+            background: hsl(355, 75%, 55%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
 
-    /* entrance */
-    #entrance{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:140;background:linear-gradient(180deg, rgba(8,16,14,0.85), rgba(10,20,18,0.5));backdrop-filter:blur(4px)}
-    #entrance h2{margin:0;font-size:22px;color:var(--accent)}
-    #entrance p{margin:8px 0 0;color:rgba(255,255,255,0.68)}
-    .entrance-hide{animation:entranceHide 900ms ease-out forwards;animation-delay:2000ms}
-    @keyframes entranceHide{to{opacity:0;transform:translateY(-8px);visibility:hidden}}
+        /* Welcome message */
+        #welcome-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 1000;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            padding: 3rem 4rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0;
+            animation: fadeIn 2s ease-in-out forwards;
+        }
 
-    /* message bubble */
-    .msg{position:absolute;padding:8px 12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,240,246,0.92));color:var(--dark-green);font-weight:700;box-shadow:0 14px 40px rgba(2,6,4,0.18);pointer-events:none}
+        #welcome-message h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            color: hsl(30, 15%, 95%);
+            font-weight: 400;
+            letter-spacing: 0.02em;
+            text-shadow: 0 0 20px rgba(255, 182, 193, 0.5);
+        }
 
-    /* small screens */
-    @media (max-width:980px){.wrap{grid-template-columns:1fr}.side{order:2;width:100%} #canvasWrap{height:60vh}}
-    @media (max-width:520px){.controls{flex-wrap:wrap} .btn{flex:1;padding:12px 10px;border-radius:10px}}
-  </style>
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.95); }
+        }
+
+        /* Garden container */
+        #garden {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 2rem;
+            gap: 2rem;
+        }
+
+        /* Flower container */
+        .flower-container {
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .flower-container:hover {
+            transform: scale(1.05);
+        }
+
+        .flower-container:active {
+            transform: scale(0.98);
+        }
+
+        /* Flower SVGs */
+        .flower {
+            width: clamp(120px, 20vw, 180px);
+            height: clamp(120px, 20vw, 180px);
+            filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Love message */
+        .love-message {
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 3vw, 1.75rem);
+            color: hsl(340, 70%, 85%);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            text-shadow: 0 0 10px rgba(255, 182, 193, 0.8);
+            font-style: italic;
+        }
+
+        .love-message.show {
+            animation: loveReveal 4s ease-in-out forwards;
+        }
+
+        @keyframes loveReveal {
+            0% { opacity: 0; transform: translateX(-50%) translateY(10px); }
+            20% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            80% { opacity: 1; transform: translateX(-50%) translateY(0); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Rain animation */
+        .rain {
+            position: absolute;
+            top: -30px;
+            width: 100%;
+            height: 150px;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .rain.active {
+            animation: rainFade 2s ease-in-out forwards;
+        }
+
+        @keyframes rainFade {
+            0% { opacity: 0; }
+            20% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .raindrop {
+            position: absolute;
+            width: 2px;
+            height: 15px;
+            background: linear-gradient(to bottom, rgba(173, 216, 230, 0.8), rgba(173, 216, 230, 0.3));
+            border-radius: 50%;
+            animation: fall 1s linear;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(150px); }
+        }
+
+        /* Sparkle animation */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: hsl(340, 70%, 75%);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkleAnim 1s ease-out forwards;
+            box-shadow: 0 0 6px hsl(340, 70%, 75%);
+        }
+
+        @keyframes sparkleAnim {
+            0% { 
+                opacity: 1; 
+                transform: translate(0, 0) scale(1); 
+            }
+            100% { 
+                opacity: 0; 
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        /* Floating petals */
+        .petal {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(ellipse at center, hsl(340, 70%, 65%) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0.4;
+            animation: float 15s infinite ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(100vh) translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 768px) {
+            #welcome-message {
+                padding: 2rem 2.5rem;
+            }
+            
+            #garden {
+                padding: 1rem;
+                gap: 1rem;
+            }
+            
+            .love-message {
+                bottom: -40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="wrap">
-    <div>
-      <header>
-        <h1>Chloé’s Secret Garden</h1>
-        <p class="subtitle">A dreamy night garden. Touch or water a flower — it will whisper back.</p>
-      </header>
-
-      <section class="panel" aria-label="garden">
-        <div id="canvasWrap"></div>
-
-        <div class="controls">
-          <button class="btn" id="waterBtn">Water the garden</button>
-          <button class="btn ghost" id="toggleSound">Toggle sounds</button>
-          <div style="margin-left:auto;display:flex;gap:10px;align-items:center"><div class="small">Visits: <strong id="visits">0</strong></div><div class="small">Watered: <strong id="waterCount">0</strong></div></div>
-        </div>
-
-        <!-- entrance overlay -->
-        <div id="entrance" aria-hidden="false">
-          <h2 id="greeting">Welcome back, Chloé 🌙</h2>
-          <p id="entranceHint">Your garden's been waiting for you.</p>
-        </div>
-      </section>
+    <!-- Glowing atmosphere -->
+    <div class="glow-layer">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+        <div class="glow glow-3"></div>
     </div>
 
-    <aside class="side">
-      <div class="card">
-        <label>About</label>
-        <p class="small">This is a finished garden — no editing. Just touch and water the flowers to see the magic.</p>
-      </div>
+    <!-- Welcome message -->
+    <div id="welcome-message">
+        <h1>Welcome back, Chloé 🌷<br>Your garden's been waiting.</h1>
+    </div>
 
-      <div class="card">
-        <label>Secret message</label>
-        <p class="small">When you water any flower, a soft message appears for a few seconds.</p>
-      </div>
+    <!-- Garden with flowers -->
+    <div id="garden">
+        <!-- Flowers will be added by JavaScript -->
+    </div>
 
-      <div class="card">
-        <label>Colors</label>
-        <p class="small">Romantic palette: pink, rose, deep foliage.</p>
-      </div>
-    </aside>
-  </div>
+    <script>
+        // Audio context for sounds
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        
+        // Sound generation functions
+        function playWaterSound() {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(200, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(80, audioContext.currentTime + 0.5);
+            
+            gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
 
-<script>
-// Final finished garden: no editing UI. Mobile-friendly, touch & sound, sparkles on flower touch, water reveals a fading message.
+        function playChimeSound() {
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(600, audioContext.currentTime + 0.3);
+            
+            gainNode.gain.setValueAtTime(0.08, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.3);
+        }
 
-const LS = 'chloe_final_garden';
-let state = { visits:0, water:0, soundOn:true, secret: 'I love you baby' };
-const canvasWrap = document.getElementById('canvasWrap');
-const visitsEl = document.getElementById('visits');
-const waterEl = document.getElementById('waterCount');
-const entrance = document.getElementById('entrance');
+        // Realistic flower SVGs
+        const flowers = [
+            {
+                name: 'rose',
+                svg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Rose petals -->
+                    <path d="M100 100 Q80 70, 60 80 Q40 90, 50 110 Q60 130, 100 100" fill="hsl(355, 75%, 55%)" opacity="0.9"/>
+                    <path d="M100 100 Q120 70, 140 80 Q160 90, 150 110 Q140 130, 100 100" fill="hsl(355, 75%, 60%)" opacity="0.85"/>
+                    <path d="M100 100 Q90 60, 70 65 Q50 70, 55 90 Q60 110, 100 100" fill="hsl(355, 75%, 65%)" opacity="0.8"/>
+                    <path d="M100 100 Q110 60, 130 65 Q150 70, 145 90 Q140 110, 100 100" fill="hsl(355, 75%, 70%)" opacity="0.75"/>
+                    <circle cx="100" cy="100" r="25" fill="hsl(355, 75%, 50%)" opacity="0.95"/>
+                    <!-- Center -->
+                    <circle cx="100" cy="100" r="15" fill="hsl(45, 80%, 60%)"/>
+                    <circle cx="100" cy="100" r="8" fill="hsl(45, 90%, 50%)"/>
+                    <!-- Stem -->
+                    <path d="M100 120 Q95 150, 100 180" stroke="hsl(140, 50%, 30%)" stroke-width="4" fill="none"/>
+                    <path d="M100 145 Q80 140, 75 135" stroke="hsl(140, 60%, 35%)" stroke-width="2" fill="none"/>
+                </svg>`
+            },
+            {
+                name: 'lily',
+                svg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Lily petals -->
+                    <path d="M100 60 Q90 80, 100 100 Q110 80, 100 60" fill="hsl(30, 15%, 95%)" stroke="hsl(340, 70%, 75%)" stroke-width="1" opacity="0.95"/>
+                    <path d="M70 90 Q80 100, 100 100 Q80 110, 70 120" fill="hsl(30, 15%, 92%)" stroke="hsl(340, 70%, 75%)" stroke-width="1" opacity="0.9"/>
+                    <path d="M130 90 Q120 100, 100 100 Q120 110, 130 120" fill="hsl(30, 15%, 92%)" stroke="hsl(340, 70%, 75%)" stroke-width="1" opacity="0.9"/>
+                    <path d="M80 70 Q90 85, 100 90 Q95 95, 85 85" fill="hsl(30, 15%, 90%)" stroke="hsl(340, 70%, 75%)" stroke-width="1" opacity="0.85"/>
+                    <path d="M120 70 Q110 85, 100 90 Q105 95, 115 85" fill="hsl(30, 15%, 90%)" stroke="hsl(340, 70%, 75%)" stroke-width="1" opacity="0.85"/>
+                    <path d="M100 120 Q95 125, 100 140" fill="hsl(30, 15%, 88%)" stroke="hsl(340, 70%, 75%)" stroke-width="1" opacity="0.8"/>
+                    <!-- Center stamens -->
+                    <line x1="100" y1="100" x2="100" y2="70" stroke="hsl(45, 80%, 50%)" stroke-width="2"/>
+                    <circle cx="100" cy="65" r="4" fill="hsl(30, 70%, 40%)"/>
+                    <line x1="100" y1="100" x2="90" y2="75" stroke="hsl(45, 80%, 50%)" stroke-width="2"/>
+                    <circle cx="90" cy="70" r="4" fill="hsl(30, 70%, 40%)"/>
+                    <line x1="100" y1="100" x2="110" y2="75" stroke="hsl(45, 80%, 50%)" stroke-width="2"/>
+                    <circle cx="110" cy="70" r="4" fill="hsl(30, 70%, 40%)"/>
+                    <!-- Stem -->
+                    <path d="M100 140 Q98 160, 100 180" stroke="hsl(140, 50%, 30%)" stroke-width="4" fill="none"/>
+                    <path d="M100 155 Q85 150, 80 148" stroke="hsl(140, 60%, 35%)" stroke-width="2" fill="none"/>
+                </svg>`
+            },
+            {
+                name: 'rose2',
+                svg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Rose petals in pink -->
+                    <path d="M100 100 Q75 75, 55 85 Q35 95, 45 115 Q55 135, 100 100" fill="hsl(340, 70%, 65%)" opacity="0.9"/>
+                    <path d="M100 100 Q125 75, 145 85 Q165 95, 155 115 Q145 135, 100 100" fill="hsl(340, 70%, 70%)" opacity="0.85"/>
+                    <path d="M100 100 Q85 65, 65 70 Q45 75, 50 95 Q55 115, 100 100" fill="hsl(340, 70%, 75%)" opacity="0.8"/>
+                    <path d="M100 100 Q115 65, 135 70 Q155 75, 150 95 Q145 115, 100 100" fill="hsl(340, 70%, 80%)" opacity="0.75"/>
+                    <circle cx="100" cy="100" r="28" fill="hsl(340, 70%, 60%)" opacity="0.95"/>
+                    <!-- Center -->
+                    <circle cx="100" cy="100" r="16" fill="hsl(50, 85%, 65%)"/>
+                    <circle cx="100" cy="100" r="9" fill="hsl(50, 90%, 55%)"/>
+                    <!-- Stem -->
+                    <path d="M100 125 Q102 155, 100 180" stroke="hsl(140, 50%, 30%)" stroke-width="4" fill="none"/>
+                    <path d="M100 150 Q118 145, 123 142" stroke="hsl(140, 60%, 35%)" stroke-width="2" fill="none"/>
+                </svg>`
+            },
+            {
+                name: 'lily2',
+                svg: `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Lily petals with pink tint -->
+                    <path d="M100 55 Q88 78, 100 100 Q112 78, 100 55" fill="hsl(340, 50%, 92%)" stroke="hsl(340, 70%, 70%)" stroke-width="1" opacity="0.95"/>
+                    <path d="M65 88 Q78 100, 100 100 Q78 112, 65 125" fill="hsl(340, 50%, 90%)" stroke="hsl(340, 70%, 70%)" stroke-width="1" opacity="0.9"/>
+                    <path d="M135 88 Q122 100, 100 100 Q122 112, 135 125" fill="hsl(340, 50%, 90%)" stroke="hsl(340, 70%, 70%)" stroke-width="1" opacity="0.9"/>
+                    <path d="M78 68 Q88 83, 100 88 Q93 93, 83 83" fill="hsl(340, 50%, 88%)" stroke="hsl(340, 70%, 70%)" stroke-width="1" opacity="0.85"/>
+                    <path d="M122 68 Q112 83, 100 88 Q107 93, 117 83" fill="hsl(340, 50%, 88%)" stroke="hsl(340, 70%, 70%)" stroke-width="1" opacity="0.85"/>
+                    <path d="M100 125 Q93 130, 100 145" fill="hsl(340, 50%, 86%)" stroke="hsl(340, 70%, 70%)" stroke-width="1" opacity="0.8"/>
+                    <!-- Center stamens -->
+                    <line x1="100" y1="100" x2="100" y2="68" stroke="hsl(45, 80%, 50%)" stroke-width="2"/>
+                    <circle cx="100" cy="62" r="4" fill="hsl(30, 70%, 40%)"/>
+                    <line x1="100" y1="100" x2="88" y2="73" stroke="hsl(45, 80%, 50%)" stroke-width="2"/>
+                    <circle cx="88" cy="68" r="4" fill="hsl(30, 70%, 40%)"/>
+                    <line x1="100" y1="100" x2="112" y2="73" stroke="hsl(45, 80%, 50%)" stroke-width="2"/>
+                    <circle cx="112" cy="68" r="4" fill="hsl(30, 70%, 40%)"/>
+                    <!-- Stem -->
+                    <path d="M100 145 Q97 165, 100 180" stroke="hsl(140, 50%, 30%)" stroke-width="4" fill="none"/>
+                    <path d="M100 160 Q115 155, 120 153" stroke="hsl(140, 60%, 35%)" stroke-width="2" fill="none"/>
+                </svg>`
+            }
+        ];
 
-function load(){ try{ const raw = localStorage.getItem(LS); if(raw) Object.assign(state, JSON.parse(raw)); }catch(e){} state.visits = (state.visits||0) + 1; save(); }
-function save(){ try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){} renderStats(); }
-function renderStats(){ visitsEl.textContent = state.visits; waterEl.textContent = state.water || 0; }
+        // Create floating petals
+        function createPetals() {
+            for (let i = 0; i < 20; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                petal.style.left = Math.random() * 100 + '%';
+                petal.style.animationDelay = Math.random() * 15 + 's';
+                petal.style.animationDuration = (15 + Math.random() * 10) + 's';
+                document.body.appendChild(petal);
+            }
+        }
 
-// SVG setup
-const SVG_NS = 'http://www.w3.org/2000/svg';
-const W = 1200, H = 700;
-const svg = document.createElementNS(SVG_NS,'svg'); svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.style.width='100%'; svg.style.height='100%'; svg.setAttribute('preserveAspectRatio','xMidYMid meet');
-canvasWrap.appendChild(svg);
+        // Create rain effect
+        function createRain(container) {
+            const rain = document.createElement('div');
+            rain.className = 'rain';
+            
+            for (let i = 0; i < 15; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'raindrop';
+                drop.style.left = (Math.random() * 100) + '%';
+                drop.style.animationDelay = (Math.random() * 0.5) + 's';
+                rain.appendChild(drop);
+            }
+            
+            container.appendChild(rain);
+            rain.classList.add('active');
+            
+            setTimeout(() => rain.remove(), 2000);
+        }
 
-// subtle starfield
-const stars = document.createElementNS(SVG_NS,'g');
-for(let i=0;i<70;i++){ const s = document.createElementNS(SVG_NS,'circle'); const x = Math.random()*W; const y = Math.random()*H*0.6; const r = Math.random()*1.3; s.setAttribute('cx',x); s.setAttribute('cy',y); s.setAttribute('r',r); s.setAttribute('fill','rgba(255,240,245,'+(0.3+Math.random()*0.6)+')'); stars.appendChild(s); }
-svg.appendChild(stars);
+        // Create sparkles
+        function createSparkles(x, y, container) {
+            for (let i = 0; i < 8; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                
+                const angle = (Math.PI * 2 * i) / 8;
+                const distance = 30 + Math.random() * 20;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+                
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                sparkle.style.setProperty('--tx', tx + 'px');
+                sparkle.style.setProperty('--ty', ty + 'px');
+                
+                container.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        }
 
-// moon glow
-const moon = document.createElementNS(SVG_NS,'circle'); moon.setAttribute('cx',1000); moon.setAttribute('cy',120); moon.setAttribute('r',80); moon.setAttribute('fill','rgba(255,245,240,0.06)'); svg.appendChild(moon);
+        // Handle flower interaction
+        function handleFlowerClick(event) {
+            const container = event.currentTarget;
+            const loveMessage = container.querySelector('.love-message');
+            
+            // Play water sound
+            playWaterSound();
+            
+            // Create rain effect
+            createRain(container);
+            
+            // Create sparkles
+            const rect = container.getBoundingClientRect();
+            const x = rect.width / 2;
+            const y = rect.height / 2;
+            createSparkles(x, y, container);
+            
+            // Show love message
+            loveMessage.classList.add('show');
+            setTimeout(() => {
+                loveMessage.classList.remove('show');
+            }, 4000);
+        }
 
-// ground
-const ground = document.createElementNS(SVG_NS,'rect'); ground.setAttribute('x',0); ground.setAttribute('y',520); ground.setAttribute('width',W); ground.setAttribute('height',180); ground.setAttribute('fill','rgba(8,34,22,0.7)'); svg.appendChild(ground);
+        // Handle flower hover/touch for sparkles
+        function handleFlowerHover(event) {
+            const container = event.currentTarget;
+            const rect = container.getBoundingClientRect();
+            const x = rect.width / 2;
+            const y = rect.height / 2;
+            
+            playChimeSound();
+            createSparkles(x, y, container);
+        }
 
-// group for flowers
-const flowersGroup = document.createElementNS(SVG_NS,'g'); svg.appendChild(flowersGroup);
+        // Create flower elements
+        function createGarden() {
+            const garden = document.getElementById('garden');
+            
+            flowers.forEach((flower, index) => {
+                const container = document.createElement('div');
+                container.className = 'flower-container';
+                
+                const flowerDiv = document.createElement('div');
+                flowerDiv.className = 'flower';
+                flowerDiv.innerHTML = flower.svg;
+                
+                const loveMessage = document.createElement('div');
+                loveMessage.className = 'love-message';
+                loveMessage.textContent = 'I love you baby';
+                
+                container.appendChild(flowerDiv);
+                container.appendChild(loveMessage);
+                
+                // Click/tap to water
+                container.addEventListener('click', handleFlowerClick);
+                
+                // Hover for sparkles (desktop)
+                let hoverTimeout;
+                container.addEventListener('mouseenter', (e) => {
+                    hoverTimeout = setTimeout(() => handleFlowerHover(e), 100);
+                });
+                container.addEventListener('mouseleave', () => {
+                    clearTimeout(hoverTimeout);
+                });
+                
+                garden.appendChild(container);
+            });
+        }
 
-// overlay DOM for sparkles and messages
-const overlay = document.createElement('div'); overlay.style.position='absolute'; overlay.style.inset='0'; overlay.style.pointerEvents='none'; canvasWrap.appendChild(overlay);
+        // Initialize
+        function init() {
+            createPetals();
+            createGarden();
+            
+            // Hide welcome message after 4 seconds
+            setTimeout(() => {
+                const welcome = document.getElementById('welcome-message');
+                welcome.style.animation = 'fadeOut 1.5s ease-in-out forwards';
+                setTimeout(() => {
+                    welcome.style.display = 'none';
+                }, 1500);
+            }, 4000);
+        }
 
-// minimal audio
-let audioCtx = null;
-function ensureAudio(){ if(audioCtx) return audioCtx; try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ audioCtx = null; } return audioCtx; }
-function playTouch(){ if(!state.soundOn) return; const ctx = ensureAudio(); if(!ctx) return; const o = ctx.createOscillator(); const g = ctx.createGain(); o.type='triangle'; o.frequency.value = 520; o.connect(g); g.connect(ctx.destination); g.gain.value = 0.0001; o.start(); g.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + 0.02); o.frequency.exponentialRampToValueAtTime(780, ctx.currentTime + 0.28); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9); setTimeout(()=>{ try{o.stop();}catch(e){} },1100); }
-function playWater(){ if(!state.soundOn) return; const ctx = ensureAudio(); if(!ctx) return; const bufferSize = ctx.sampleRate * 0.35; const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate); const data = buffer.getChannelData(0); for(let i=0;i<bufferSize;i++){ data[i] = (Math.random()*2-1) * (1 - i/bufferSize) * 0.08; } const src = ctx.createBufferSource(); src.buffer = buffer; const g = ctx.createGain(); g.gain.value = 0.0001; src.connect(g); g.connect(ctx.destination); src.start(); g.gain.exponentialRampToValueAtTime(0.04, ctx.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.75); setTimeout(()=>{ try{ src.stop(); }catch(e){} },900); }
-
-// realistic-ish flower vectors: lilies + roses using smooth path groups
-function createLily(x,y,scale=1, name='Chloé'){
-  const g = document.createElementNS(SVG_NS,'g'); g.setAttribute('transform',`translate(${x},${y}) scale(${scale})`);
-  // stem
-  const stem = document.createElementNS(SVG_NS,'path'); stem.setAttribute('d','M0 28 C 2 12, 6 -8, 0 -48'); stem.setAttribute('stroke','rgba(10,45,36,0.95)'); stem.setAttribute('stroke-width',3); stem.setAttribute('fill','none'); g.appendChild(stem);
-  // petals - gentle organic curves
-  const p1 = document.createElementNS(SVG_NS,'path'); p1.setAttribute('d','M0 -20 C 26 -30, 48 -52, 16 -76 C 0 -68, -6 -58, 0 -52 Z'); p1.setAttribute('fill',getComputedStyle(document.documentElement).getPropertyValue('--pink').trim()); p1.setAttribute('stroke','rgba(255,255,255,0.06)'); p1.setAttribute('stroke-width','0.6'); g.appendChild(p1);
-  const p2 = document.createElementNS(SVG_NS,'path'); p2.setAttribute('d','M0 -20 C -26 -30, -48 -52, -16 -76 C 0 -68, 6 -58, 0 -52 Z'); p2.setAttribute('fill',getComputedStyle(document.documentElement).getPropertyValue('--rose').trim()); p2.setAttribute('stroke','rgba(255,255,255,0.06)'); p2.setAttribute('stroke-width','0.6'); g.appendChild(p2);
-  const center = document.createElementNS(SVG_NS,'ellipse'); center.setAttribute('cx',0); center.setAttribute('cy',-54); center.setAttribute('rx',6); center.setAttribute('ry',4); center.setAttribute('fill','#fff5e8'); g.appendChild(center);
-  g.dataset.type='lily'; g.dataset.name=name;
-  g.addEventListener('pointerenter', ()=> onFlowerTouch(g));
-  g.addEventListener('pointerdown', (e)=>{ e.stopPropagation(); const bbox = g.getBBox(); showMessageAt(bbox.x + bbox.width/2, bbox.y + bbox.height/2, ''); onWaterReveal(g); });
-  return g;
-}
-function createRose(x,y,scale=1, name='Rose'){
-  const g = document.createElementNS(SVG_NS,'g'); g.setAttribute('transform',`translate(${x},${y}) scale(${scale})`);
-  const stem = document.createElementNS(SVG_NS,'path'); stem.setAttribute('d','M0 30 C 2 12, 10 -6, 0 -46'); stem.setAttribute('stroke','rgba(10,45,36,0.95)'); stem.setAttribute('stroke-width',3); stem.setAttribute('fill','none'); g.appendChild(stem);
-  // layered petals - soft ellipses
-  for(let i=0;i<5;i++){ const e = document.createElementNS(SVG_NS,'ellipse'); e.setAttribute('cx',0); e.setAttribute('cy',-38 - i*2); e.setAttribute('rx',20 - i*2); e.setAttribute('ry',14 - i); e.setAttribute('transform',`rotate(${i*8 - 16})`); e.setAttribute('fill', i%2? getComputedStyle(document.documentElement).getPropertyValue('--rose').trim(): getComputedStyle(document.documentElement).getPropertyValue('--pink').trim()); e.setAttribute('stroke','rgba(255,255,255,0.04)'); g.appendChild(e); }
-  const c = document.createElementNS(SVG_NS,'circle'); c.setAttribute('cx',0); c.setAttribute('cy',-40); c.setAttribute('r',4.5); c.setAttribute('fill','#fff0f2'); g.appendChild(c);
-  g.dataset.type='rose'; g.dataset.name=name;
-  g.addEventListener('pointerenter', ()=> onFlowerTouch(g));
-  g.addEventListener('pointerdown', (e)=>{ e.stopPropagation(); const bbox = g.getBBox(); showMessageAt(bbox.x + bbox.width/2, bbox.y + bbox.height/2, ''); onWaterReveal(g); });
-  return g;
-}
-
-// place a finished set of elegant flowers (no editing)
-const presetFlowers = [ {type:'lily', x:320, y:440, s:1.06, name:"Chloé"}, {type:'rose', x:540, y:430, s:0.96, name:'Midnight Rose'}, {type:'lily', x:840, y:400, s:1.02, name:'June Lily'} ];
-function seedFlowers(){ flowersGroup.innerHTML = ''; presetFlowers.forEach((f,idx)=>{
-  const node = f.type==='rose' ? createRose(f.x,f.y,f.s,f.name) : createLily(f.x,f.y,f.s,f.name);
-  node.dataset.index = idx; flowersGroup.appendChild(node);
-}); }
-
-// sparkles on hover/touch
-function onFlowerTouch(node){ createSparklesAround(node, 10); playTouch(); }
-function createSparklesAround(node, count=10){ const bbox = node.getBBox(); const cx = bbox.x + bbox.width/2; const cy = bbox.y + bbox.height/2; for(let i=0;i<count;i++){ const s = document.createElement('div'); s.className='sparkle'; const size = 6 + Math.random()*10; s.style.width = size+'px'; s.style.height = size+'px'; const left = (cx/W*100) + (Math.random()*6 - 3); const top = (cy/H*100) + (Math.random()*6 - 3); s.style.left = `calc(${left}% + ${Math.random()*20-10}px)`; s.style.top = `calc(${top}% + ${Math.random()*20-10}px)`; s.style.background = Math.random()>0.5? getComputedStyle(document.documentElement).getPropertyValue('--pink').trim() : getComputedStyle(document.documentElement).getPropertyValue('--rose').trim(); s.style.opacity = '0.95'; overlay.appendChild(s);
-    const dx = (Math.random()*40-20); const dy = (Math.random()*50-10); const rot = (Math.random()*360);
-    s.animate([{transform:'translate(0,0) rotate(0deg)', opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${rot}deg)`, opacity:0}], {duration:700 + Math.random()*500, easing:'cubic-bezier(.2,.9,.3,1)'}).onfinish = ()=> s.remove(); }
-}
-
-// show ephemeral message at x,y (px coords relative to SVG viewBox)
-function showMessageAt(viewX, viewY, text){ const el = document.createElement('div'); el.className='msg'; el.textContent = text; // convert to percent and offset
-  el.style.left = `calc(${(viewX/W*100)}% - 80px)`; el.style.top = `calc(${(viewY/H*100)}% + 20px)`; overlay.appendChild(el);
-  el.animate([{opacity:0, transform:'translateY(8px)'},{opacity:1, transform:'translateY(0)'}],{duration:420});
-  setTimeout(()=>{ el.animate([{opacity:1, transform:'translateY(0)'},{opacity:0, transform:'translateY(-10px)'}],{duration:700}).onfinish = ()=> el.remove(); }, 5200);
-}
-
-// watering: picks the nearest flower to center or last touched; reveals secret message under that flower
-let lastTouchedIndex = 0;
-function onWaterReveal(node){ // click directly on flower triggers same as watering it
-  revealSecretForNode(node);
-}
-function revealSecretForNode(node){ const bbox = node.getBBox(); const cx = bbox.x + bbox.width/2; const cy = bbox.y + bbox.height/2; createSparklesAround(node, 18); playWater(); state.water = (state.water||0) + 1; save(); // show secret message under the flower
-  showMessageAt(cx, cy + 40, state.secret || 'I love you baby'); }
-
-// water button picks a flower (closest to center) and reveals
-function waterButtonAction(){ // choose last touched or nearest to center
-  const flowers = Array.from(flowersGroup.children); if(!flowers.length) return; let node = null; if(typeof lastTouchedIndex === 'number' && flowers[lastTouchedIndex]) node = flowers[lastTouchedIndex]; if(!node){ // nearest to center
-    const cx = W/2, cy = H/2; let best = null; let bestD = Infinity; flowers.forEach(f=>{ const b = f.getBBox(); const fx = b.x + b.width/2; const fy = b.y + b.height/2; const d = Math.hypot(fx - cx, fy - cy); if(d < bestD){ bestD = d; best = f; } }); node = best; }
-  if(node) revealSecretForNode(node);
-}
-
-// bind water button
-document.getElementById('waterBtn').addEventListener('click', waterButtonAction);
-
-// toggle sound
-document.getElementById('toggleSound').addEventListener('click', ()=>{ state.soundOn = !state.soundOn; save(); alert('Sounds ' + (state.soundOn? 'enabled':'disabled')); });
-
-// hide entrance after delay or on first interaction
-let entranceHidden = false; function hideEntrance(){ if(entranceHidden) return; entranceHidden = true; entrance.classList.add('entrance-hide'); setTimeout(()=> entrance.style.display='none', 1400); }
-setTimeout(hideEntrance, 2600); window.addEventListener('pointerdown', hideEntrance, {once:true});
-
-// seed and init
-function init(){ load(); seedFlowers(); renderStats(); }
-init();
-
-// small accessibility
-window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ /* nothing to close in final */ } });
-
-// prevent pointer events on overlay from blocking
-overlay.addEventListener('pointerdown', ()=>{});
-
-// expose for debugging
-window._finalGarden = { state };
-</script>
+        // Start when page loads
+        window.addEventListener('load', init);
+    </script>
 </body>
 </html>
