@@ -6,57 +6,54 @@
   <title>Chloé’s Secret Garden</title>
   <style>
     :root{
-      --pink: #f6c3cc;    /* softer pink */
-      --rose: #c84a5f;    /* rich rose */
-      --dark-green: #072b1f; /* deep foliage */
-      --off-white: #fbf7f5; /* warm off white */
-      --glass: rgba(255,255,255,0.7);
-      --card-shadow: 0 24px 60px rgba(6,12,8,0.18);
-      --muted: rgba(6,10,8,0.45);
-      --accent: #ffeef4;
-      --max-width:1200px;
+      --pink: #f6c3cc;
+      --rose: #c84a5f;
+      --dark-green: #041f18;
+      --off-white: #fbf7f5;
+      --glass: rgba(255,255,255,0.65);
+      --accent: rgba(255,230,238,0.9);
+      --shadow: 0 24px 60px rgba(2,6,4,0.28);
+      --maxw:1200px;
     }
 
     /* base */
-    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial; -webkit-font-smoothing:antialiased;background:radial-gradient(900px 400px at 12% 10%, rgba(200,140,150,0.04), transparent), linear-gradient(180deg,#f7f3f2 0%, #fbf7f5 50%, #f6eef0 100%);color:var(--dark-green)}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,Arial; -webkit-font-smoothing:antialiased;background: radial-gradient(900px 400px at 8% 6%, rgba(200,140,150,0.03), transparent), linear-gradient(180deg,#071913 0%, #082617 18%, #0d2c20 36%, #112f25 60%, #081b14 100%); color:var(--off-white)}
 
-    .wrap{max-width:var(--max-width);margin:26px auto;padding:18px;display:grid;grid-template-columns:1fr 340px;gap:20px}
+    .wrap{max-width:var(--maxw);margin:18px auto;padding:18px;display:grid;grid-template-columns:1fr 320px;gap:18px}
     header{display:flex;flex-direction:column;gap:6px}
-    h1{margin:0;font-size:26px}
-    .subtitle{margin:0;color:var(--muted);font-size:14px}
+    h1{margin:0;font-size:24px;color:var(--accent)}
+    .subtitle{margin:0;color:rgba(255,255,255,0.75);font-size:13px}
 
-    /* garden panel */
-    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.66), rgba(255,255,255,0.5));border-radius:18px;padding:12px;box-shadow:var(--card-shadow);position:relative}
-    #canvasWrap{height:72vh;border-radius:12px;overflow:hidden;position:relative;background:linear-gradient(180deg,#f3fcf6,#fbf7f5)}
+    /* panel */
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border-radius:16px;padding:10px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    #canvasWrap{height:74vh;border-radius:12px;overflow:hidden;position:relative;background:linear-gradient(180deg,#071b15 0%, #0a2219 55%, #07120d 100%)}
 
     /* controls */
     .controls{display:flex;gap:10px;align-items:center;margin-top:12px}
-    .btn{background:var(--dark-green);color:var(--off-white);border:0;padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700}
-    .btn.secondary{background:transparent;border:1px solid rgba(0,0,0,0.06);color:var(--dark-green)}
+    .btn{background:linear-gradient(180deg,var(--dark-green),#0b3a2f);color:var(--off-white);border:0;padding:10px 14px;border-radius:12px;cursor:pointer;font-weight:700}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--off-white)}
 
-    /* side */
-    .side{display:flex;flex-direction:column;gap:14px}
-    .card{background:var(--off-white);padding:12px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.05)}
-    label{font-size:13px;color:var(--muted)}
-    input[type=text], select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(0,0,0,0.06);margin-top:8px}
-    .small{font-size:13px;color:var(--muted)}
-
-    /* modal */
-    .note-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--off-white);padding:16px;border-radius:12px;box-shadow:0 28px 80px rgba(0,0,0,0.25);display:none;z-index:120;min-width:300px}
-    .note-modal.show{display:block}
+    /* right column */
+    .side{display:flex;flex-direction:column;gap:12px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,0.18)}
+    label{font-size:13px;color:rgba(255,255,255,0.7)}
+    .small{font-size:13px;color:rgba(255,255,255,0.65)}
 
     /* sparkles */
-    .sparkle{position:absolute;pointer-events:none;border-radius:50%;mix-blend-mode:screen;filter:drop-shadow(0 6px 14px rgba(200,100,120,0.12))}
+    .sparkle{position:absolute;pointer-events:none;border-radius:50%;mix-blend-mode:screen;filter:blur(0.6px)}
 
-    /* entrance overlay */
-    #entrance{position:absolute;inset:0;background:linear-gradient(180deg, rgba(251,246,244,0.95), rgba(245,240,241,0.6));display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:200;backdrop-filter:blur(6px)}
-    #entrance h2{margin:0;font-size:22px;letter-spacing:0.2px}
-    #entrance p{margin:8px 0 0;color:var(--muted)}
-    .fade-away{animation:entranceFade 900ms ease-out forwards;animation-delay:2200ms}
-    @keyframes entranceFade{to{opacity:0;transform:translateY(-6px);visibility:hidden}}
+    /* entrance */
+    #entrance{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;z-index:140;background:linear-gradient(180deg, rgba(8,16,14,0.85), rgba(10,20,18,0.5));backdrop-filter:blur(4px)}
+    #entrance h2{margin:0;font-size:22px;color:var(--accent)}
+    #entrance p{margin:8px 0 0;color:rgba(255,255,255,0.68)}
+    .entrance-hide{animation:entranceHide 900ms ease-out forwards;animation-delay:2000ms}
+    @keyframes entranceHide{to{opacity:0;transform:translateY(-8px);visibility:hidden}}
 
-    /* responsive */
-    @media (max-width:980px){.wrap{grid-template-columns:1fr}.side{order:2;width:100%} #canvasWrap{height:62vh}}
+    /* message bubble */
+    .msg{position:absolute;padding:8px 12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,240,246,0.92));color:var(--dark-green);font-weight:700;box-shadow:0 14px 40px rgba(2,6,4,0.18);pointer-events:none}
+
+    /* small screens */
+    @media (max-width:980px){.wrap{grid-template-columns:1fr}.side{order:2;width:100%} #canvasWrap{height:60vh}}
     @media (max-width:520px){.controls{flex-wrap:wrap} .btn{flex:1;padding:12px 10px;border-radius:10px}}
   </style>
 </head>
@@ -65,7 +62,7 @@
     <div>
       <header>
         <h1>Chloé’s Secret Garden</h1>
-        <p class="subtitle">A private, interactive garden — touch the flowers and the garden will respond.</p>
+        <p class="subtitle">A dreamy night garden. Touch or water a flower — it will whisper back.</p>
       </header>
 
       <section class="panel" aria-label="garden">
@@ -73,14 +70,13 @@
 
         <div class="controls">
           <button class="btn" id="waterBtn">Water the garden</button>
-          <button class="btn secondary" id="plantQuick">Add flower</button>
-          <button class="btn secondary" id="toggleSound">Toggle sounds</button>
+          <button class="btn ghost" id="toggleSound">Toggle sounds</button>
           <div style="margin-left:auto;display:flex;gap:10px;align-items:center"><div class="small">Visits: <strong id="visits">0</strong></div><div class="small">Watered: <strong id="waterCount">0</strong></div></div>
         </div>
 
         <!-- entrance overlay -->
         <div id="entrance" aria-hidden="false">
-          <h2 id="greeting">Welcome back, Chloé 🌷</h2>
+          <h2 id="greeting">Welcome back, Chloé 🌙</h2>
           <p id="entranceHint">Your garden's been waiting for you.</p>
         </div>
       </section>
@@ -88,238 +84,149 @@
 
     <aside class="side">
       <div class="card">
-        <label>Plant a new flower</label>
-        <select id="flowerType"><option value="lily">Lily</option><option value="rose">Rose</option></select>
-        <input id="flowerName" type="text" placeholder="Name it (e.g. Chloé)" />
-        <input id="flowerNote" type="text" placeholder="Short memory or message" />
-        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="plantBtn">Plant</button><button class="btn secondary" id="randomPlant">Surprise</button></div>
-        <p class="small" style="margin-top:10px">Tip: Lily is her favorite — it looks best in the soft pink palette.</p>
+        <label>About</label>
+        <p class="small">This is a finished garden — no editing. Just touch and water the flowers to see the magic.</p>
       </div>
 
       <div class="card">
         <label>Secret message</label>
-        <p class="small">This message appears for a few seconds after you water any flower.</p>
-        <input id="secretInput" type="text" placeholder="I love you baby" />
-        <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="btn secondary" id="saveSecret">Save</button></div>
+        <p class="small">When you water any flower, a soft message appears for a few seconds.</p>
       </div>
 
       <div class="card">
         <label>Colors</label>
-        <div style="display:flex;gap:8px;margin-top:8px"><input id="cPink" type="color" value="#f6c3cc"/><input id="cRose" type="color" value="#c84a5f"/><input id="cGreen" type="color" value="#072b1f"/><input id="cOff" type="color" value="#fbf7f5"/></div>
-        <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="applyColors">Apply</button></div>
+        <p class="small">Romantic palette: pink, rose, deep foliage.</p>
       </div>
     </aside>
   </div>
 
-  <!-- modal -->
-  <div id="noteModal" class="note-modal" role="dialog" aria-modal="true">
-    <h3 id="modalTitle">A flower</h3>
-    <p id="modalNote">A small memory.</p>
-    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn" id="editNoteBtn">Edit</button><button class="btn secondary" id="closeNote">Close</button></div>
-  </div>
-
 <script>
-// -----------------------------
-// State + helpers
-// -----------------------------
-const LS = 'chloe_secret_v3';
-let state = { visits:0, water:0, flowers:[], secret: 'I love you baby', soundOn: true };
+// Final finished garden: no editing UI. Mobile-friendly, touch & sound, sparkles on flower touch, water reveals a fading message.
+
+const LS = 'chloe_final_garden';
+let state = { visits:0, water:0, soundOn:true, secret: 'I love you baby' };
 const canvasWrap = document.getElementById('canvasWrap');
 const visitsEl = document.getElementById('visits');
 const waterEl = document.getElementById('waterCount');
 const entrance = document.getElementById('entrance');
 
-function load(){ try{ const raw = localStorage.getItem(LS); if(raw) state = JSON.parse(raw); }catch(e){console.warn(e);} state.visits = (state.visits||0) + 1; save(); }
-function save(){ localStorage.setItem(LS, JSON.stringify(state)); renderStats(); }
+function load(){ try{ const raw = localStorage.getItem(LS); if(raw) Object.assign(state, JSON.parse(raw)); }catch(e){} state.visits = (state.visits||0) + 1; save(); }
+function save(){ try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){} renderStats(); }
 function renderStats(){ visitsEl.textContent = state.visits; waterEl.textContent = state.water || 0; }
 
-// -----------------------------
-// SVG garden setup
-// -----------------------------
+// SVG setup
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const W = 1200, H = 700;
 const svg = document.createElementNS(SVG_NS,'svg'); svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.style.width='100%'; svg.style.height='100%'; svg.setAttribute('preserveAspectRatio','xMidYMid meet');
 canvasWrap.appendChild(svg);
 
-// defs + gentle background gradient
-const defs = document.createElementNS(SVG_NS,'defs');
-const grad = document.createElementNS(SVG_NS,'linearGradient'); grad.id='bgGrad'; grad.setAttribute('x1','0'); grad.setAttribute('y1','0'); grad.setAttribute('x2','0'); grad.setAttribute('y2','1');
-const stop1 = document.createElementNS(SVG_NS,'stop'); stop1.setAttribute('offset','0%'); stop1.setAttribute('stop-color','#fff9fa');
-const stop2 = document.createElementNS(SVG_NS,'stop'); stop2.setAttribute('offset','100%'); stop2.setAttribute('stop-color','#eef7ef');
-grad.appendChild(stop1); grad.appendChild(stop2); defs.appendChild(grad);
-svg.appendChild(defs);
-const bg = document.createElementNS(SVG_NS,'rect'); bg.setAttribute('x',0); bg.setAttribute('y',0); bg.setAttribute('width',W); bg.setAttribute('height',H); bg.setAttribute('fill','url(#bgGrad)'); svg.appendChild(bg);
+// subtle starfield
+const stars = document.createElementNS(SVG_NS,'g');
+for(let i=0;i<70;i++){ const s = document.createElementNS(SVG_NS,'circle'); const x = Math.random()*W; const y = Math.random()*H*0.6; const r = Math.random()*1.3; s.setAttribute('cx',x); s.setAttribute('cy',y); s.setAttribute('r',r); s.setAttribute('fill','rgba(255,240,245,'+(0.3+Math.random()*0.6)+')'); stars.appendChild(s); }
+svg.appendChild(stars);
+
+// moon glow
+const moon = document.createElementNS(SVG_NS,'circle'); moon.setAttribute('cx',1000); moon.setAttribute('cy',120); moon.setAttribute('r',80); moon.setAttribute('fill','rgba(255,245,240,0.06)'); svg.appendChild(moon);
 
 // ground
-const ground = document.createElementNS(SVG_NS,'rect'); ground.setAttribute('x',0); ground.setAttribute('y',520); ground.setAttribute('width',W); ground.setAttribute('height',180); ground.setAttribute('fill','#f1fbf3'); svg.appendChild(ground);
+const ground = document.createElementNS(SVG_NS,'rect'); ground.setAttribute('x',0); ground.setAttribute('y',520); ground.setAttribute('width',W); ground.setAttribute('height',180); ground.setAttribute('fill','rgba(8,34,22,0.7)'); svg.appendChild(ground);
 
-// flower group
-const flowersGroup = document.createElementNS(SVG_NS,'g'); flowersGroup.id='flowers'; svg.appendChild(flowersGroup);
+// group for flowers
+const flowersGroup = document.createElementNS(SVG_NS,'g'); svg.appendChild(flowersGroup);
 
-// overlay for sparkles (DOM)
+// overlay DOM for sparkles and messages
 const overlay = document.createElement('div'); overlay.style.position='absolute'; overlay.style.inset='0'; overlay.style.pointerEvents='none'; canvasWrap.appendChild(overlay);
 
-let activeIndex = null; // last touched flower index
-
-// -----------------------------
-// Sound generators (WebAudio) - lightweight chime + soft water
-// -----------------------------
+// minimal audio
 let audioCtx = null;
-function ensureAudio(){ if(audioCtx) return audioCtx; try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ console.warn('no audio',e); } return audioCtx; }
+function ensureAudio(){ if(audioCtx) return audioCtx; try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ audioCtx = null; } return audioCtx; }
+function playTouch(){ if(!state.soundOn) return; const ctx = ensureAudio(); if(!ctx) return; const o = ctx.createOscillator(); const g = ctx.createGain(); o.type='triangle'; o.frequency.value = 520; o.connect(g); g.connect(ctx.destination); g.gain.value = 0.0001; o.start(); g.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + 0.02); o.frequency.exponentialRampToValueAtTime(780, ctx.currentTime + 0.28); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9); setTimeout(()=>{ try{o.stop();}catch(e){} },1100); }
+function playWater(){ if(!state.soundOn) return; const ctx = ensureAudio(); if(!ctx) return; const bufferSize = ctx.sampleRate * 0.35; const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate); const data = buffer.getChannelData(0); for(let i=0;i<bufferSize;i++){ data[i] = (Math.random()*2-1) * (1 - i/bufferSize) * 0.08; } const src = ctx.createBufferSource(); src.buffer = buffer; const g = ctx.createGain(); g.gain.value = 0.0001; src.connect(g); g.connect(ctx.destination); src.start(); g.gain.exponentialRampToValueAtTime(0.04, ctx.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.75); setTimeout(()=>{ try{ src.stop(); }catch(e){} },900); }
 
-function playChime(){ if(!state.soundOn) return; const ctx = ensureAudio(); if(!ctx) return; const o = ctx.createOscillator(); const g = ctx.createGain(); o.type='sine'; o.frequency.value = 640; o.connect(g); g.connect(ctx.destination); g.gain.value = 0.0001; o.start(); g.gain.exponentialRampToValueAtTime(0.06, ctx.currentTime + 0.02); o.frequency.exponentialRampToValueAtTime(920, ctx.currentTime + 0.45); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.0); setTimeout(()=>{ try{o.stop();}catch(e){} },1100); }
-
-function playWater(){ if(!state.soundOn) return; const ctx = ensureAudio(); if(!ctx) return; // simple water: short noise bursts via buffer
-  const bufferSize = ctx.sampleRate * 0.4; const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate); const data = buffer.getChannelData(0); for(let i=0;i<bufferSize;i++){ data[i] = (Math.random()*2-1) * (1 - i/bufferSize) * 0.08; }
-  const src = ctx.createBufferSource(); src.buffer = buffer; const g = ctx.createGain(); g.gain.value = 0.0001; src.connect(g); g.connect(ctx.destination); src.start(); g.gain.exponentialRampToValueAtTime(0.04, ctx.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.7); setTimeout(()=>{ try{ src.stop(); }catch(e){} },900); }
-
-// -----------------------------
-// flower builders (refined SVG shapes)
-// -----------------------------
-function buildLily(x,y,scale=1,name='',note=''){
-  const g = document.createElementNS(SVG_NS,'g'); g.classList.add('flower'); g.setAttribute('transform',`translate(${x},${y}) scale(${scale})`);
+// realistic-ish flower vectors: lilies + roses using smooth path groups
+function createLily(x,y,scale=1, name='Chloé'){
+  const g = document.createElementNS(SVG_NS,'g'); g.setAttribute('transform',`translate(${x},${y}) scale(${scale})`);
   // stem
-  const stem = document.createElementNS(SVG_NS,'path'); stem.setAttribute('d','M0 14 C 2 4, 6 -12, 0 -36'); stem.setAttribute('stroke',getComputedStyle(document.documentElement).getPropertyValue('--dark-green').trim()); stem.setAttribute('stroke-width',2.2); stem.setAttribute('fill','none'); g.appendChild(stem);
-  // petals: more natural curves using paths for softer look
-  const petFill1 = getComputedStyle(document.documentElement).getPropertyValue('--pink').trim();
-  const petFill2 = getComputedStyle(document.documentElement).getPropertyValue('--rose').trim();
-  const petals = [
-    'M0 -18 C 22 -26, 40 -42, 12 -58 C -4 -48, -6 -40, 0 -36 Z',
-    'M0 -18 C -22 -26, -40 -42, -12 -58 C 4 -48, 6 -40, 0 -36 Z',
-    'M6 -18 C 38 -22, 46 -36, 30 -52 C 18 -44, 12 -36, 6 -32 Z',
-    'M-6 -18 C -38 -22, -46 -36, -30 -52 C -18 -44, -12 -36, -6 -32 Z'
-  ];
-  petals.forEach((d,i)=>{ const p = document.createElementNS(SVG_NS,'path'); p.setAttribute('d',d); p.setAttribute('fill', i%2?petFill1:petFill2); p.setAttribute('stroke','#fff'); p.setAttribute('stroke-opacity','0.08'); g.appendChild(p); });
-  const center = document.createElementNS(SVG_NS,'circle'); center.setAttribute('cx',0); center.setAttribute('cy',-44); center.setAttribute('r',5.5); center.setAttribute('fill','#ffefdd'); g.appendChild(center);
-  g.dataset.type='lily'; g.dataset.name=name; g.dataset.note=note;
-  g.addEventListener('pointerenter', ()=>{ handleFlowerHover(g); });
-  g.addEventListener('pointerdown', (ev)=>{ ev.stopPropagation(); selectFlowerByNode(g); openModal(g.dataset.name||'Lily', g.dataset.note||''); });
+  const stem = document.createElementNS(SVG_NS,'path'); stem.setAttribute('d','M0 28 C 2 12, 6 -8, 0 -48'); stem.setAttribute('stroke','rgba(10,45,36,0.95)'); stem.setAttribute('stroke-width',3); stem.setAttribute('fill','none'); g.appendChild(stem);
+  // petals - gentle organic curves
+  const p1 = document.createElementNS(SVG_NS,'path'); p1.setAttribute('d','M0 -20 C 26 -30, 48 -52, 16 -76 C 0 -68, -6 -58, 0 -52 Z'); p1.setAttribute('fill',getComputedStyle(document.documentElement).getPropertyValue('--pink').trim()); p1.setAttribute('stroke','rgba(255,255,255,0.06)'); p1.setAttribute('stroke-width','0.6'); g.appendChild(p1);
+  const p2 = document.createElementNS(SVG_NS,'path'); p2.setAttribute('d','M0 -20 C -26 -30, -48 -52, -16 -76 C 0 -68, 6 -58, 0 -52 Z'); p2.setAttribute('fill',getComputedStyle(document.documentElement).getPropertyValue('--rose').trim()); p2.setAttribute('stroke','rgba(255,255,255,0.06)'); p2.setAttribute('stroke-width','0.6'); g.appendChild(p2);
+  const center = document.createElementNS(SVG_NS,'ellipse'); center.setAttribute('cx',0); center.setAttribute('cy',-54); center.setAttribute('rx',6); center.setAttribute('ry',4); center.setAttribute('fill','#fff5e8'); g.appendChild(center);
+  g.dataset.type='lily'; g.dataset.name=name;
+  g.addEventListener('pointerenter', ()=> onFlowerTouch(g));
+  g.addEventListener('pointerdown', (e)=>{ e.stopPropagation(); const bbox = g.getBBox(); showMessageAt(bbox.x + bbox.width/2, bbox.y + bbox.height/2, ''); onWaterReveal(g); });
+  return g;
+}
+function createRose(x,y,scale=1, name='Rose'){
+  const g = document.createElementNS(SVG_NS,'g'); g.setAttribute('transform',`translate(${x},${y}) scale(${scale})`);
+  const stem = document.createElementNS(SVG_NS,'path'); stem.setAttribute('d','M0 30 C 2 12, 10 -6, 0 -46'); stem.setAttribute('stroke','rgba(10,45,36,0.95)'); stem.setAttribute('stroke-width',3); stem.setAttribute('fill','none'); g.appendChild(stem);
+  // layered petals - soft ellipses
+  for(let i=0;i<5;i++){ const e = document.createElementNS(SVG_NS,'ellipse'); e.setAttribute('cx',0); e.setAttribute('cy',-38 - i*2); e.setAttribute('rx',20 - i*2); e.setAttribute('ry',14 - i); e.setAttribute('transform',`rotate(${i*8 - 16})`); e.setAttribute('fill', i%2? getComputedStyle(document.documentElement).getPropertyValue('--rose').trim(): getComputedStyle(document.documentElement).getPropertyValue('--pink').trim()); e.setAttribute('stroke','rgba(255,255,255,0.04)'); g.appendChild(e); }
+  const c = document.createElementNS(SVG_NS,'circle'); c.setAttribute('cx',0); c.setAttribute('cy',-40); c.setAttribute('r',4.5); c.setAttribute('fill','#fff0f2'); g.appendChild(c);
+  g.dataset.type='rose'; g.dataset.name=name;
+  g.addEventListener('pointerenter', ()=> onFlowerTouch(g));
+  g.addEventListener('pointerdown', (e)=>{ e.stopPropagation(); const bbox = g.getBBox(); showMessageAt(bbox.x + bbox.width/2, bbox.y + bbox.height/2, ''); onWaterReveal(g); });
   return g;
 }
 
-function buildRose(x,y,scale=1,name='',note=''){
-  const g = document.createElementNS(SVG_NS,'g'); g.classList.add('flower'); g.setAttribute('transform',`translate(${x},${y}) scale(${scale})`);
-  const stem = document.createElementNS(SVG_NS,'path'); stem.setAttribute('d','M0 18 C 2 6, 8 -8, 0 -34'); stem.setAttribute('stroke',getComputedStyle(document.documentElement).getPropertyValue('--dark-green').trim()); stem.setAttribute('stroke-width',2.6); stem.setAttribute('fill','none'); g.appendChild(stem);
-  const colors = [getComputedStyle(document.documentElement).getPropertyValue('--rose').trim(), getComputedStyle(document.documentElement).getPropertyValue('--pink').trim(), '#fff3f6'];
-  for(let i=0;i<5;i++){ const p = document.createElementNS(SVG_NS,'ellipse'); p.setAttribute('cx',0); p.setAttribute('cy',-38 - i*2); p.setAttribute('rx',20 - i*2); p.setAttribute('ry',14 - i); p.setAttribute('transform',`rotate(${i*10 - 20})`); p.setAttribute('fill', colors[i%colors.length]); p.setAttribute('stroke','#fff'); p.setAttribute('stroke-opacity','0.06'); g.appendChild(p); }
-  const center = document.createElementNS(SVG_NS,'circle'); center.setAttribute('cx',0); center.setAttribute('cy',-40); center.setAttribute('r',4.2); center.setAttribute('fill','#ffd9dd'); g.appendChild(center);
-  g.dataset.type='rose'; g.dataset.name=name; g.dataset.note=note;
-  g.addEventListener('pointerenter', ()=>{ handleFlowerHover(g); });
-  g.addEventListener('pointerdown', (ev)=>{ ev.stopPropagation(); selectFlowerByNode(g); openModal(g.dataset.name||'Rose', g.dataset.note||''); });
-  return g;
+// place a finished set of elegant flowers (no editing)
+const presetFlowers = [ {type:'lily', x:320, y:440, s:1.06, name:"Chloé"}, {type:'rose', x:540, y:430, s:0.96, name:'Midnight Rose'}, {type:'lily', x:840, y:400, s:1.02, name:'June Lily'} ];
+function seedFlowers(){ flowersGroup.innerHTML = ''; presetFlowers.forEach((f,idx)=>{
+  const node = f.type==='rose' ? createRose(f.x,f.y,f.s,f.name) : createLily(f.x,f.y,f.s,f.name);
+  node.dataset.index = idx; flowersGroup.appendChild(node);
+}); }
+
+// sparkles on hover/touch
+function onFlowerTouch(node){ createSparklesAround(node, 10); playTouch(); }
+function createSparklesAround(node, count=10){ const bbox = node.getBBox(); const cx = bbox.x + bbox.width/2; const cy = bbox.y + bbox.height/2; for(let i=0;i<count;i++){ const s = document.createElement('div'); s.className='sparkle'; const size = 6 + Math.random()*10; s.style.width = size+'px'; s.style.height = size+'px'; const left = (cx/W*100) + (Math.random()*6 - 3); const top = (cy/H*100) + (Math.random()*6 - 3); s.style.left = `calc(${left}% + ${Math.random()*20-10}px)`; s.style.top = `calc(${top}% + ${Math.random()*20-10}px)`; s.style.background = Math.random()>0.5? getComputedStyle(document.documentElement).getPropertyValue('--pink').trim() : getComputedStyle(document.documentElement).getPropertyValue('--rose').trim(); s.style.opacity = '0.95'; overlay.appendChild(s);
+    const dx = (Math.random()*40-20); const dy = (Math.random()*50-10); const rot = (Math.random()*360);
+    s.animate([{transform:'translate(0,0) rotate(0deg)', opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${rot}deg)`, opacity:0}], {duration:700 + Math.random()*500, easing:'cubic-bezier(.2,.9,.3,1)'}).onfinish = ()=> s.remove(); }
 }
 
-function renderFlowers(){ flowersGroup.innerHTML=''; state.flowers.forEach((f,idx)=>{
-  let node = f.type==='rose' ? buildRose(f.x,f.y,f.scale,f.name,f.note) : buildLily(f.x,f.y,f.scale,f.name,f.note);
-  node.dataset.index = idx; node.classList.add('growing'); flowersGroup.appendChild(node);
-});
-  // clear growth class after animation
-  setTimeout(()=>{ document.querySelectorAll('.flower.growing').forEach(n=> n.classList.remove('growing')); }, 900);
+// show ephemeral message at x,y (px coords relative to SVG viewBox)
+function showMessageAt(viewX, viewY, text){ const el = document.createElement('div'); el.className='msg'; el.textContent = text; // convert to percent and offset
+  el.style.left = `calc(${(viewX/W*100)}% - 80px)`; el.style.top = `calc(${(viewY/H*100)}% + 20px)`; overlay.appendChild(el);
+  el.animate([{opacity:0, transform:'translateY(8px)'},{opacity:1, transform:'translateY(0)'}],{duration:420});
+  setTimeout(()=>{ el.animate([{opacity:1, transform:'translateY(0)'},{opacity:0, transform:'translateY(-10px)'}],{duration:700}).onfinish = ()=> el.remove(); }, 5200);
 }
 
-// -----------------------------
-// interactions: select, hover sparkle, planting
-// -----------------------------
-function selectFlowerByNode(node){ const idx = parseInt(node.dataset.index); activeIndex = isNaN(idx)? null: idx; // visual selection
-  document.querySelectorAll('g.flower').forEach(g=> g.style.opacity = '1'); if(activeIndex!=null){ const el = document.querySelector(`g.flower[data-index='${activeIndex}']`); if(el) el.style.opacity = '0.92'; }
+// watering: picks the nearest flower to center or last touched; reveals secret message under that flower
+let lastTouchedIndex = 0;
+function onWaterReveal(node){ // click directly on flower triggers same as watering it
+  revealSecretForNode(node);
+}
+function revealSecretForNode(node){ const bbox = node.getBBox(); const cx = bbox.x + bbox.width/2; const cy = bbox.y + bbox.height/2; createSparklesAround(node, 18); playWater(); state.water = (state.water||0) + 1; save(); // show secret message under the flower
+  showMessageAt(cx, cy + 40, state.secret || 'I love you baby'); }
+
+// water button picks a flower (closest to center) and reveals
+function waterButtonAction(){ // choose last touched or nearest to center
+  const flowers = Array.from(flowersGroup.children); if(!flowers.length) return; let node = null; if(typeof lastTouchedIndex === 'number' && flowers[lastTouchedIndex]) node = flowers[lastTouchedIndex]; if(!node){ // nearest to center
+    const cx = W/2, cy = H/2; let best = null; let bestD = Infinity; flowers.forEach(f=>{ const b = f.getBBox(); const fx = b.x + b.width/2; const fy = b.y + b.height/2; const d = Math.hypot(fx - cx, fy - cy); if(d < bestD){ bestD = d; best = f; } }); node = best; }
+  if(node) revealSecretForNode(node);
 }
 
-function handleFlowerHover(node){ // create multiple sparkles around the flower for a short burst
-  const bbox = node.getBBox(); const cx = bbox.x + bbox.width/2; const cy = bbox.y + bbox.height/2;
-  createSparkles(cx, cy, 12);
-  if(state.soundOn) playChime();
-}
+// bind water button
+document.getElementById('waterBtn').addEventListener('click', waterButtonAction);
 
-function createSparkles(cx, cy, count=8){ for(let i=0;i<count;i++){ const s = document.createElement('div'); s.className='sparkle'; const size = 6 + Math.random()*10; s.style.width = size+'px'; s.style.height = size+'px'; s.style.left = `calc(${(cx/W*100)}% + ${Math.random()*40-20}px)`; s.style.top = `calc(${(cy/H*100)}% + ${Math.random()*40-20}px)`; s.style.background = (Math.random()>0.5? getComputedStyle(document.documentElement).getPropertyValue('--pink').trim(): getComputedStyle(document.documentElement).getPropertyValue('--rose').trim()); s.style.opacity = '0.95'; overlay.appendChild(s);
-    const dx = (Math.random()*60-30); const dy = (Math.random()*60-10); const rot = (Math.random()*360);
-    s.animate([{transform:`translate(0,0) rotate(0deg)`, opacity:1}, {transform:`translate(${dx}px,${dy}px) rotate(${rot}deg)`, opacity:0}], {duration:800 + Math.random()*600, easing:'cubic-bezier(.2,.9,.3,1)'}).onfinish = ()=> s.remove(); }
-}
-
-// -----------------------------
-// planting & utils
-// -----------------------------
-function plantFlower(type,name,note){ const x = 150 + Math.random()*900; const y = 360 + Math.random()*120; const scale = 0.9 + Math.random()*0.6; state.flowers.push({type,x,y,scale,name:name|| (type==='lily'?'Lily':'Rose'),note:note||''}); save(); renderFlowers(); }
-
-// -----------------------------
-// modal
-// -----------------------------
-const noteModal = document.getElementById('noteModal'); const modalTitle = document.getElementById('modalTitle'); const modalNote = document.getElementById('modalNote');
-function openModal(title,note){ modalTitle.textContent = title || ''; modalNote.textContent = note || ''; noteModal.classList.add('show'); }
-function closeModal(){ noteModal.classList.remove('show'); }
-
-// -----------------------------
-// watering: applies to selected flower if any, otherwise pick closest to center
-// -----------------------------
-function waterGarden(){ state.water = (state.water||0) + 1; save(); spawnRain(); playWater(); // reveal message under active or first flower
-  let idx = activeIndex; if(idx==null){ idx = state.flowers.length? 0 : null; }
-  if(idx!=null){ showTransientMessage(idx, state.secret || 'I love you baby'); }
-}
-
-function spawnRain(){ // small visual rain using overlay elements
-  for(let i=0;i<28;i++){ const drop = document.createElement('div'); drop.className='sparkle'; const left = 10 + Math.random()*80; drop.style.left = left + '%'; drop.style.top = '-3%'; drop.style.width='2px'; drop.style.height = (8 + Math.random()*10) + 'px'; drop.style.background = 'linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.4))'; overlay.appendChild(drop);
-    const dur = 600 + Math.random()*700; drop.animate([{transform:'translateY(0)', opacity:0.95},{transform:'translateY(110vh)', opacity:0}],{duration:dur,easing:'linear'}).onfinish = ()=> drop.remove(); }
-}
-
-function showTransientMessage(index, text){ const f = state.flowers[index]; if(!f) return; const x = f.x; const y = f.y + 36; // below flower
-  // create DOM message
-  const msg = document.createElement('div'); msg.style.position='absolute'; msg.style.left = `calc(${(x/W*100)}% - 80px)`; msg.style.top = `calc(${(y/H*100)}% )`; msg.style.minWidth = '160px'; msg.style.padding = '8px 12px'; msg.style.borderRadius = '10px'; msg.style.background = 'linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,240,246,0.85))'; msg.style.boxShadow='0 12px 30px rgba(6,12,8,0.12)'; msg.style.color = getComputedStyle(document.documentElement).getPropertyValue('--dark-green').trim(); msg.style.textAlign='center'; msg.style.fontWeight='600'; msg.style.opacity='0'; msg.textContent = text; overlay.appendChild(msg);
-  // tiny sparkle burst
-  createSparkles(x, y, 18);
-  // fade in then out
-  msg.animate([{opacity:0, transform:'translateY(6px)'},{opacity:1, transform:'translateY(0)'}],{duration:420,easing:'cubic-bezier(.2,.9,.3,1)'});
-  setTimeout(()=>{ msg.animate([{opacity:1, transform:'translateY(0)'},{opacity:0, transform:'translateY(-8px)'}],{duration:700,easing:'ease-out'}).onfinish = ()=> msg.remove(); }, 5200);
-}
-
-// -----------------------------
-// UI bindings
-// -----------------------------
-document.getElementById('plantBtn').addEventListener('click', ()=>{ const t = document.getElementById('flowerType').value; const n = document.getElementById('flowerName').value.trim(); const note = document.getElementById('flowerNote').value.trim(); plantFlower(t,n,note); });
-
-document.getElementById('randomPlant').addEventListener('click', ()=>{ const pick = Math.random()>0.5?'lily':'rose'; plantFlower(pick,'', 'A surprise'); });
-
-document.getElementById('plantQuick').addEventListener('click', ()=>{ document.getElementById('flowerName').focus(); });
-
-document.getElementById('waterBtn').addEventListener('click', ()=>{ waterGarden(); });
-
-document.getElementById('saveSecret').addEventListener('click', ()=>{ state.secret = document.getElementById('secretInput').value.trim() || 'I love you baby'; save(); alert('Secret saved. Water any flower to reveal it.'); });
-
-document.getElementById('applyColors').addEventListener('click', ()=>{ document.documentElement.style.setProperty('--pink', document.getElementById('cPink').value); document.documentElement.style.setProperty('--rose', document.getElementById('cRose').value); document.documentElement.style.setProperty('--dark-green', document.getElementById('cGreen').value); document.documentElement.style.setProperty('--off-white', document.getElementById('cOff').value); renderFlowers(); });
-
+// toggle sound
 document.getElementById('toggleSound').addEventListener('click', ()=>{ state.soundOn = !state.soundOn; save(); alert('Sounds ' + (state.soundOn? 'enabled':'disabled')); });
 
-// modal controls
-document.getElementById('closeNote').addEventListener('click', ()=>{ closeModal(); });
-document.getElementById('editNoteBtn').addEventListener('click', ()=>{ const newText = prompt('Edit note:', modalNote.textContent || ''); if(newText == null) return; // replace in state for selected flower
-  if(activeIndex!=null && state.flowers[activeIndex]){ state.flowers[activeIndex].note = newText; save(); renderFlowers(); openModal(state.flowers[activeIndex].name || 'Flower', newText); }
-});
+// hide entrance after delay or on first interaction
+let entranceHidden = false; function hideEntrance(){ if(entranceHidden) return; entranceHidden = true; entrance.classList.add('entrance-hide'); setTimeout(()=> entrance.style.display='none', 1400); }
+setTimeout(hideEntrance, 2600); window.addEventListener('pointerdown', hideEntrance, {once:true});
 
-// clicking outside modal closes it
-document.body.addEventListener('pointerdown', (e)=>{ if(e.target === document.body) closeModal(); });
+// seed and init
+function init(){ load(); seedFlowers(); renderStats(); }
+init();
 
-// prevent body taps from stealing selection
-svg.addEventListener('pointerdown', (e)=>{ e.stopPropagation(); });
+// small accessibility
+window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape'){ /* nothing to close in final */ } });
 
-// -----------------------------
-// seed + init + entrance
-// -----------------------------
-function seed(){ if(!state.flowers || !state.flowers.length){ state.flowers = [ {type:'lily', x:320, y:420, scale:1.05, name:'Chloé', note:'Our first walk.'}, {type:'rose', x:540, y:430, scale:0.95, name:'Midnight Rose', note:'Hot chocolate and your laugh.'}, {type:'lily', x:860, y:400, scale:1.0, name:'June Lily', note:'Small stupid joke.'} ]; save(); } }
+// prevent pointer events on overlay from blocking
+overlay.addEventListener('pointerdown', ()=>{});
 
-load(); seed(); renderFlowers();
-
-// entrance: show greeting then fade (or on first interaction)
-let entranceDone = false;
-function hideEntrance(){ if(entranceDone) return; entranceDone = true; entrance.classList.add('fade-away'); setTimeout(()=> entrance.style.display='none', 1300); }
-setTimeout(hideEntrance, 3200); // auto fade after a moment
-// also hide on first pointer interaction to ensure quick access on mobile
-window.addEventListener('pointerdown', hideEntrance, {once:true});
-
-// -----------------------------
-// accessibility: keyboard close
-// -----------------------------
-document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
-
-// expose small debug
-window._garden = {state, plantFlower, renderFlowers};
+// expose for debugging
+window._finalGarden = { state };
 </script>
 </body>
 </html>
